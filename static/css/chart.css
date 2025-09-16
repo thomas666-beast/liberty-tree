@@ -1,0 +1,119 @@
+/* Chart Styles */
+.mermaid {
+    font-family: 'Inter', 'Arial', sans-serif;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.mermaid .node rect {
+    stroke: #4F46E5;
+    fill: #EEF2FF;
+    stroke-width: 2px;
+    rx: 8;
+    ry: 8;
+}
+
+.mermaid .node text {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.mermaid .edgePath .path {
+    stroke: #6B7280;
+    stroke-width: 2px;
+    stroke-dasharray: 5,5;
+}
+
+.mermaid .edgeLabel text {
+    font-weight: 500;
+    font-size: 12px;
+}
+
+/* Custom scrollbar for chart container */
+#chart-container {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+#chart-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+#chart-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+#chart-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+#chart-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Smooth transitions */
+.chart-controls {
+    transition: all 0.3s ease;
+}
+
+/* Loading animation */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .mermaid {
+        padding: 10px;
+        transform: scale(0.9);
+    }
+
+    #chart-container {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+}
+
+/* Gradient backgrounds */
+.gradient-header {
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+}
+
+.gradient-gray {
+    background: linear-gradient(135deg, #4B5563 0%, #1F2937 100%);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Backdrop blur effect */
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+}
