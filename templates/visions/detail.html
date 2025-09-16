@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Header Section -->
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">{{ vision.title }}</h1>
+                <p class="text-gray-600 text-lg">{{ vision.description }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'vision_chart' vision.pk %}"
+                   class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600">
+                    <i class="fas fa-diagram-project mr-2"></i>View Chart
+                </a>
+                <a href="{% url 'vision_edit' vision.pk %}"
+                   class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition duration-200">
+                    <i class="fas fa-edit mr-2"></i>Edit
+                </a>
+                <a href="{% url 'drop_list' vision.pk %}"
+                   class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-200">
+                    <i class="fas fa-tint mr-2"></i>View Drops
+                </a>
+                <a href="{% url 'vision_list' %}"
+                   class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition duration-200">
+                    <i class="fas fa-arrow-left mr-2"></i>Back
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-4 gap-4 mt-6">
+            <div class="bg-blue-50 p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-blue-600">{{ vision.drops.count }}</div>
+                <div class="text-sm text-blue-800">Total Drops</div>
+            </div>
+            <div class="bg-green-50 p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-green-600">{{ vision.created_at|date:"M d, Y" }}</div>
+                <div class="text-sm text-green-800">Created</div>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-yellow-600">{{ vision.updated_at|date:"M d, Y" }}</div>
+                <div class="text-sm text-yellow-800">Last Updated</div>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg text-center">
+                <div class="text-2xl font-bold text-purple-600">{{ vision.get_ancestors|length }}</div>
+                <div class="text-sm text-purple-800">Hierarchy Level</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Drops -->
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Recent Drops</h2>
+            <a href="{% url 'drop_add' vision.pk %}"
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                <i class="fas fa-plus mr-2"></i>Add Drop
+            </a>
+        </div>
+
+        {% if vision.drops.all %}
+        <div class="grid gap-4">
+            {% for drop in vision.drops.all|slice:":5" %}
+            <div class="border-l-4 border-green-500 bg-green-50 p-4 rounded-r-lg">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-semibold text-gray-800">{{ drop.title }}</h3>
+                    <span class="text-sm text-gray-600">{{ drop.created_at|timesince }} ago</span>
+                </div>
+                <p class="text-gray-600 mt-2">{{ drop.description|truncatewords:20 }}</p>
+                <div class="mt-3 flex space-x-2">
+                    <a href="{% url 'drop_detail' drop.pk %}"
+                       class="text-blue-600 text-sm hover:text-blue-800">
+                        <i class="fas fa-eye mr-1"></i>View
+                    </a>
+                    <a href="{% url 'drop_edit' drop.pk %}"
+                       class="text-yellow-600 text-sm hover:text-yellow-800">
+                        <i class="fas fa-edit mr-1"></i>Edit
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-12 bg-gray-50 rounded-lg">
+            <i class="fas fa-tint text-gray-400 text-4xl mb-4"></i>
+            <p class="text-gray-600">No drops yet for this vision</p>
+            <a href="{% url 'drop_add' vision.pk %}"
+               class="inline-block mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                Create First Drop
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

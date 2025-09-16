@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                <i class="fas fa-plus text-green-600 text-2xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-800">Add New Drop</h1>
+            <p class="text-gray-600">Add a drop to "{{ vision.title }}"</p>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-heading mr-2 text-green-600"></i>Drop Title *
+                </label>
+                <input type="text" name="title" required
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                       placeholder="Enter drop title">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-align-left mr-2 text-green-600"></i>Description *
+                </label>
+                <textarea name="description" rows="4" required
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                          placeholder="Describe this drop..."></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-sitemap mr-2 text-green-600"></i>Parent Drop (Optional)
+                </label>
+                <select name="parent" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                    <option value="">-- No Parent (Root Drop) --</option>
+                    {% for drop in existing_drops %}
+                    <option value="{{ drop.id }}">{{ drop.title }}</option>
+                    {% endfor %}
+                </select>
+                <p class="text-sm text-gray-500 mt-1">Select a parent drop if this is a sub-drop</p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-link mr-2 text-green-600"></i>Relation with Parent
+                </label>
+                <input type="text" name="relation_with_parent"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                       placeholder="Describe the relationship with parent (e.g., sub-task, category, etc.)">
+                <p class="text-sm text-gray-500 mt-1">Only applicable if you selected a parent drop</p>
+            </div>
+
+            <input type="hidden" name="vision" value="{{ vision.id }}">
+
+            <div class="flex space-x-4 pt-6">
+                <a href="{% url 'drop_list' vision.id %}"
+                   class="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg text-center hover:bg-gray-600">
+                    <i class="fas fa-arrow-left mr-2"></i>Cancel
+                </a>
+                <button type="submit"
+                        class="flex-1 bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700">
+                    <i class="fas fa-save mr-2"></i>Create Drop
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

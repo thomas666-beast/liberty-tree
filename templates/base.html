@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Vision</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="{% url 'dashboard' %}" class="text-2xl font-bold">Liberty Vision</a>
+                <div class="space-x-4">
+                    <a href="{% url 'vision_list' %}" class="hover:text-blue-300">Visions</a>
+                    <a href="{% url 'dashboard' %}" class="hover:text-blue-300">Dashboard</a>
+                    <a href="{% url 'logout' %}" class="hover:text-blue-300">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="bg-{{ message.tags }}-100 border border-{{ message.tags }}-400 text-{{ message.tags }}-700 px-4 py-3 rounded mb-4">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Fixed Footer -->
+    <footer class="bg-blue-900 text-white py-6 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-sm">&copy; 2024 Liberty Vision. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-200 hover:text-white text-sm">
+                        <i class="fas fa-shield-alt mr-1"></i>Privacy
+                    </a>
+                    <a href="#" class="text-blue-200 hover:text-white text-sm">
+                        <i class="fas fa-file-contract mr-1"></i>Terms
+                    </a>
+                    <a href="#" class="text-blue-200 hover:text-white text-sm">
+                        <i class="fas fa-envelope mr-1"></i>Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
